@@ -1,4 +1,17 @@
 <div class="container pt-3">
+  <!-- Input Pencarian -->
+  <div class="row mb-3">
+    <div class="col-md-5 ms-auto">
+      <div class="input-group shadow-sm">
+        <input type="text" id="search" class="form-control" placeholder="Cari judul, isi, tanggal, atau penulis...">
+        <span class="input-group-text bg-primary text-white">
+          <i class="bi bi-search"></i>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabel Data -->
   <div class="table-responsive shadow-sm rounded">
     <table class="table table-bordered table-hover align-middle bg-white mb-0">
       <thead class="table-primary text-center">
@@ -10,7 +23,7 @@
           <th style="width: 12%;">Aksi</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="result">
         <?php
         $sql = "SELECT * FROM article ORDER BY tanggal DESC";
         $hasil = $conn->query($sql);
@@ -63,4 +76,23 @@
     </table>
   </div>
 </div>
-  
+
+<!-- jQuery & Script AJAX Pencarian -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#search').on('keyup', function() {
+      let keyword = $(this).val();
+      $.ajax({
+        url: "article_search.php",
+        method: "POST",
+        data: {
+          keyword: keyword
+        },
+        success: function(data) {
+          $('#result').html(data);
+        }
+      });
+    });
+  });
+</script>
